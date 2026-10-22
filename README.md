@@ -6,16 +6,16 @@ The project is developed using a modular architecture with distinct packages ass
 
 * **`PetCare` (Main Package / Entry Point):** 
   * `Main.java`: The central execution point tying all modular components together.
-* **`PetClass1` (Member 1):** 
+* **`PetClass1` :** 
   * Basic structure, Nodes, Linked Lists, and Linear Search implementations.
-* **`PetClass2` (Member 2):** 
+* **`PetClass2` :** 
   * `ActivityStack`: Manages activities and undo operations using a Stack.
   * `AppointmentQueue`: Manages pet appointments using a Queue.
   * `BubbleSort`: Sorts pet ages.
-* **`PetClass3` (Member 3):** 
+* **`PetClass3` :** 
   * `BinarySearchTree`: Manages and sorts pet records hierarchically by ID.
   * `SelectionSort`: Sorts pet ratings using the selection sort algorithm.
-* **`PetClass4` (Member 4):** 
+* **`PetClass4` :** 
   * `QuickSort`: Efficiently sorts pet treatment prices.
   * `PetHashTable`: Fast lookup and storage of pet records using Hash Tables.
 * **`PetClass5` & `PetClass6`:** 
