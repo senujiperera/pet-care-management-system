@@ -1,4 +1,4 @@
-#Pet Care Management System
+## Pet Care Management System
 A modular Java-based application designed to manage pet care services, appointments, activities, and data structures efficiently using Object-Oriented Programming (OOP) principles and advanced data structures.
 
 ## Project Architecture & Modules
