@@ -1,4 +1,23 @@
 package PetClass3;
+public class SelectionSort{
+    public static void sortRatings(double[] arr){
+        int n = arr.length;
+        for (int i = 0; i < n - 1; i++){
+            int minIdx = i;
+            for (int j = i + 1; j < n; j++){
+                if (arr[j] < arr[minIdx]){
+                    minIdx = j;
+                }
+            }
+            double temp = arr[minIdx];
+            arr[minIdx] = arr[i];
+            arr[i] = temp;
+        }
 
-public class SelectionSort {
+        System.out.println("\n--- Selection Sorted Pet Ratings -");
+        for (double rating : arr){
+            System.out.print(rating + " ");
+        }
+        System.out.println();
+    }
 }
