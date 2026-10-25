@@ -18,6 +18,6 @@ The project is developed using a modular architecture with distinct packages ass
 * **`PetClass4` :** 
   * `QuickSort`: Efficiently sorts pet treatment prices.
   * `PetHashTable`: Fast lookup and storage of pet records using Hash Tables.
-* **`PetClass5` & `PetClass6`:** 
+* **`PetClass5` and  `PetClass6`:** 
   * Reserved for extended features and future enhancements.
     
