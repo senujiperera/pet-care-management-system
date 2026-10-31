@@ -4,6 +4,7 @@ A modular Java-based application designed to manage pet care services, appointme
 ## Project Architecture & Modules
 The project is developed using a modular architecture with distinct packages assigned to team members:
 
+
 * **`PetCare` (Main Package / Entry Point):** 
   * `Main.java`: The central execution point tying all modular components together.
 * **`PetClass1` :** 
