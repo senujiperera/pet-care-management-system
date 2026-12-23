@@ -1,85 +1,121 @@
 package PetCare;
 
 import PetClass1.CategoryArray;
-import PetClass1.PetLinkedList;
 import PetClass1.LinearSearch;
+import PetClass1.PetLinkedList;
 import PetClass2.ActivityStack;
 import PetClass2.AppointmentQueue;
-import PetClass2.BubbleSort;
-import PetClass3.BinarySearchTree;
 import PetClass3.SelectionSort;
-import PetClass4.AVLTree;
-import PetClass4.InsertionSort;
-import PetClass5.Graph;
-import PetClass5.MergeSort;
-import PetClass6.HashTable;
-import PetClass6.SetADT;
-import PetClass6.QuickSort;
+import PetClass4.PetHashTable;
+import PetClass4.QuickSort;
+import PetClass5.BinarySearch;
+import PetClass5.PetGraph;
+import PetClass6.PetCareSystemMain;
+import PetClass6.PetPriorityQueue;
+import java.util.Scanner;
 
-public class Main{
+public class Main {
     public static void main(String[] args) {
-        System.out.println("====================================");
-        System.out.println("   PET CARE MANAGEMENT SYSTEM (START)    ");
-        System.out.println("=========================================\n");
+        Scanner sc = new Scanner(System.in);
 
-        // 1 Demonstration
-        CategoryArray catArray = new CategoryArray();
-        catArray.displayCategories();
         PetLinkedList petList = new PetLinkedList();
-        petList.addPet("P001", "Max", "Dog", 3);
-        petList.addPet("P002", "Bella", "Cat", 2);
-        petList.displayPets();
-        LinearSearch.searchByName(petList, "Max");
-
-        // 2 Demonstration
         ActivityStack stack = new ActivityStack();
-        stack.pushActivity("Registered new client profile");
-        stack.pushActivity("Updated vaccination record");
-        stack.undo();
         AppointmentQueue queue = new AppointmentQueue();
-        queue.enqueue("Appointment for Max @ 10:00 AM");
-        queue.dequeue();
-        BubbleSort.sortAges(new int[]{5, 2, 8, 1, 9});
+        PetHashTable petHashTable = new PetHashTable();
+        PetPriorityQueue emergencyQueue = new PetPriorityQueue();
 
-        //3 Demonstration
-        BinarySearchTree bst = new BinarySearchTree();
-        bst.insert(105, "Rocky");
-        bst.insert(102, "Luna");
-        bst.insert(108, "Charlie");
-        bst.inorder();
-        SelectionSort.sortWeights(new double[]{12.5, 4.2, 8.9, 6.1});
+        PetCareSystemMain.displaySystemStatus();
 
-        //4 Demonstration
-        AVLTree avl = new AVLTree();
-        avl.insert(85, "Good Health Condition");
-        avl.insert(92, "Excellent Vital Signs");
-        avl.insert(70, "Requires Follow-up Checkup");
-        avl.preorder();
-        InsertionSort.sortFees(new double[]{1500.0, 500.0, 1200.0, 800.0});
+        while (true) {
+            System.out.println("\n1. Add Pet");
+            System.out.println("2. View Services & Search Pet");
+            System.out.println("3. Add Appointment & Activity");
+            System.out.println("4. Billing & Rating");
+            System.out.println("5. Clinic Map & Medicine Check");
+            System.out.println("6. Emergency Case");
+            System.out.println("0. Exit");
+            System.out.print("Choose an option: ");
 
-        // 5 Demonstration
-        Graph graph = new Graph();
-        graph.addEdge("Reception", "ConsultationRoom");
-        graph.addEdge("Reception", "Pharmacy");
-        graph.addEdge("ConsultationRoom", "SurgeryUnit");
-        graph.display();
-        graph.bfs("Reception");
-        graph.dfs("Reception");
-        int[] medIds = {402, 101, 305, 204};
-        MergeSort.sort(medIds, 0, medIds.length - 1);
-        MergeSort.printArray(medIds);
+            int choice = sc.nextInt();
+            sc.nextLine();
 
-        //  Demonstration
-        HashTable hashTable = new HashTable();
-        hashTable.put("MC-98765", "Max - Golden Retriever");
-        hashTable.get("MC-98765");
-        SetADT set = new SetADT();
-        set.addTag("TAG-001");
-        set.addTag("TAG-001"); // Duplicate test
-        QuickSort.sort(new double[]{4500.0, 1200.5, 3000.0, 750.0}, 0, 3);
+            if (choice == 0) {
+                System.out.println("Exiting...");
+                break;
+            }
 
-        System.out.println("\n====================================");
-        System.out.println("   SYSTEM EXECUTION COMPLETED SUCCESSFULLY   ");
-        System.out.println("=========================================");
+            switch (choice) {
+                case 1 -> {
+                    System.out.print("Pet ID: ");
+                    String id = sc.nextLine();
+                    System.out.print("Name: ");
+                    String name = sc.nextLine();
+                    System.out.print("Species: ");
+                    String species = sc.nextLine();
+                    System.out.print("Age: ");
+                    int age = sc.nextInt();
+                    sc.nextLine();
+
+                    petList.addPet(id, name, species, age);
+                    petHashTable.addPet(age, name);
+                    petList.displayPets();
+                }
+                case 2 -> {
+                    new CategoryArray().displayCategories();
+                    System.out.print("Search Pet Name: ");
+                    LinearSearch.searchByName(petList, sc.nextLine());
+                }
+                case 3 -> {
+                    System.out.print("Activity note: ");
+                    stack.pushActivity(sc.nextLine());
+                    System.out.print("Appointment details: ");
+                    queue.enqueue(sc.nextLine());
+                    queue.dequeue();
+                    stack.undo();
+                }
+                case 4 -> {
+                    System.out.print("Treatment fee: ");
+                    double fee = sc.nextDouble();
+                    System.out.print("Service rating (1-5): ");
+                    double rating = sc.nextDouble();
+                    sc.nextLine();
+
+                    double[] fees = {fee};
+                    QuickSort.sortPrices(fees, 0, 0);
+                    QuickSort.printArray(fees);
+
+                    SelectionSort.sortRatings(new double[]{rating});
+                }
+                case 5 -> {
+                    PetGraph graph = new PetGraph();
+                    graph.addService("Reception");
+                    graph.addService("Consultation");
+                    graph.addService("Pharmacy");
+                    graph.addConnection("Reception", "Consultation");
+                    graph.addConnection("Consultation", "Pharmacy");
+                    graph.displayGraph();
+
+                    int[] stockIds = {101, 204, 305, 402};
+                    System.out.print("Medicine ID to check (101, 204, 305, 402): ");
+                    int medId = sc.nextInt();
+                    sc.nextLine();
+                    int idx = BinarySearch.searchPetId(stockIds, medId);
+                    System.out.println(idx >= 0 ? "In stock (index " + idx + ")" : "Not in stock");
+                }
+                case 6 -> {
+                    System.out.print("Emergency pet name: ");
+                    String petName = sc.nextLine();
+                    System.out.print("Severity (1 = critical, 5 = low): ");
+                    int level = sc.nextInt();
+                    sc.nextLine();
+
+                    emergencyQueue.addEmergency(petName, level);
+                    emergencyQueue.processNextEmergency();
+                }
+                default -> System.out.println("Invalid option.");
+            }
+        }
+
+        sc.close();
     }
 }
