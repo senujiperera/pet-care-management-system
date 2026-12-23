@@ -21,12 +21,4 @@ A modular Java CLI application built in IntelliJ IDEA to simulate clinical pet c
 - `src/PetClass5/` — Binary search and clinic graph.
 - `src/PetClass6/` — System status display and emergency priority queue.
 
-## Setup & Run
 
-1. Open the project in **IntelliJ IDEA**.
-2. Build/Rebuild the project so all packages under `src/` compile cleanly.
-3. Run `PetCare.Main` and follow the interactive menu prompts (`0` to exit).
-
-## Repository Notes
-
-- Do not commit credentials, API keys, or local database passwords.
